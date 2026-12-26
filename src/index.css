@@ -2,24 +2,15 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Umumiy asosiy animatsiyalar (GSAP bo'lmagan joylar uchun) */
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
 }
 
 .animate-fade-up {
@@ -28,4 +19,44 @@
 
 .animate-float-slow {
   animation: floatSlow 5s ease-in-out infinite;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Anchor (#menu, #reservation) sticky header ostiga tushib qolmasligi uchun */
+section[id],
+[id="main-content"] {
+  scroll-margin-top: 96px;
+}
+
+/* Klaviatura bilan navigatsiya uchun aniq fokus ko'rsatkichi */
+:focus-visible {
+  outline: 2px solid #C85A32;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Harakatni kamaytirish sozlamasi yoqilgan foydalanuvchilar uchun */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-float-slow {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobil qurilmalarda sekin "tap" effektini kamaytirish */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }

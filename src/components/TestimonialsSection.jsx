@@ -1,28 +1,38 @@
-const REVIEWS = [
-  { id: 1, author: "Aziza T.", text: "Pitsa xamiri juda yupqa va mazali, muhit esa kechki ovqat uchun juda qulay." },
-  { id: 2, author: "Sardor M.", text: "Onlayn stol band qilish bir necha soniya oldi. Xizmat sifati a’lo darajada." },
-  { id: 3, author: "Dilnoza K.", text: "Citrus Burrata salati va Hibiscus ichimligi eng sevimli tanlovim bo‘ldi." },
-];
+import { useRef } from "react";
+import { Quote } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+import { useScrollReveal } from "../lib/motion";
 
 export default function TestimonialsSection() {
+  const { t } = useLanguage();
+  const ref = useRef(null);
+  useScrollReveal(ref);
+
   return (
-    <section id="testimonials" className="max-w-6xl mx-auto px-4 py-16">
-      <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32] mb-2">08 • Mijozlar fikri</p>
-      <h2 className="text-3xl font-bold mb-8">Mehmonlarimiz taassurotlari</h2>
+    <section id="testimonials" ref={ref} className="max-w-6xl mx-auto px-4 py-16">
+      <div data-reveal className="mb-10">
+        <p className="text-xs uppercase tracking-[0.2em] text-[#C85A32] font-semibold mb-2">
+          {t.testimonials.kicker}
+        </p>
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">{t.testimonials.title}</h2>
+      </div>
+
       <div className="grid md:grid-cols-3 gap-6">
-        {REVIEWS.map((r) => (
-          <div
-            key={r.id}
-            className="p-6 rounded-2xl bg-white dark:bg-[#261D1A] border border-[#2C1E16]/10 dark:border-[#F5EFEA]/10"
+        {t.testimonials.reviews.map((review) => (
+          <figure
+            key={review.author}
+            data-reveal
+            className="p-6 rounded-2xl bg-white dark:bg-[#261D1A] border border-[#2C1E16]/10 dark:border-[#F5EFEA]/10 flex flex-col gap-4"
           >
-            <div className="flex items-center justify-between mb-3">
-              <span className="font-semibold">{r.author}</span>
+            <Quote className="w-6 h-6 text-[#C85A32]/70" aria-hidden="true" />
+            <blockquote className="text-sm leading-relaxed opacity-85 flex-1">“{review.text}”</blockquote>
+            <figcaption className="flex items-center justify-between gap-2 pt-3 border-t border-[#2C1E16]/10 dark:border-[#F5EFEA]/10">
+              <span className="font-semibold text-sm">{review.author}</span>
               <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#C85A32]/15 text-[#C85A32] font-medium">
-                Demo fikr
+                {t.testimonials.badge}
               </span>
-            </div>
-            <p className="text-sm opacity-80 leading-relaxed">“{r.text}”</p>
-          </div>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </section>

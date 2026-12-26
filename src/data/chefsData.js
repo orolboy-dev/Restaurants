@@ -1,26 +1,36 @@
+// Oshpazlar. Rasm bo'lmasa, ism bosh harflari bilan avatar ko'rsatiladi.
 export const CHEFS = [
   {
     id: 1,
     name: "Nodir Karimov",
-    role: "Bosh oshpaz (Demo)",
-    experience: "12 yillik tajriba",
-    specialty: "Olovda pishirilgan pitsa va souslar",
-    image: "/images/chef-1.jpg",
+    experience: 12,
+    role: { uz: "Bosh oshpaz", en: "Head Chef", ru: "Шеф-повар" },
+    specialty: {
+      uz: "Olovda pishirilgan pitsa va souslar",
+      en: "Wood-fired pizza and sauces",
+      ru: "Пицца из печи и соусы",
+    },
   },
   {
     id: 2,
     name: "Malika Rasulova",
-    role: "Sous-chef (Demo)",
-    experience: "8 yillik tajriba",
-    specialty: "Mavsumiy salatlar va ichimliklar",
-    image: "/images/chef-2.jpg",
+    experience: 8,
+    role: { uz: "Sous-chef", en: "Sous Chef", ru: "Су-шеф" },
+    specialty: {
+      uz: "Mavsumiy salatlar va ichimliklar",
+      en: "Seasonal salads and drinks",
+      ru: "Сезонные салаты и напитки",
+    },
   },
   {
     id: 3,
     name: "Jasur Tursunov",
-    role: "Grill ustasi (Demo)",
-    experience: "6 yillik tajriba",
-    specialty: "Burgerlar va tutunli go‘sht taomlari",
-    image: "/images/chef-3.jpg",
+    experience: 6,
+    role: { uz: "Grill ustasi", en: "Grill Master", ru: "Мастер гриля" },
+    specialty: {
+      uz: "Burgerlar va tutunli go‘sht taomlari",
+      en: "Burgers and smoked meat dishes",
+      ru: "Бургеры и блюда из копчёного мяса",
+    },
   },
 ];
